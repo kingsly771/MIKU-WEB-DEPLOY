@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MIKU · Link this device</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-void: #0b141a;
+    --bg-panel: #111b21;
+    --bg-elevated: #182229;
+    --accent: #00a884;
+    --accent-strong: #06cf9c;
+    --text-primary: #e9edef;
+    --text-muted: #8696a0;
+    --border: #2a3942;
+    --sakura: #ffb3c7;
+    --warn: #f2877a;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    background: var(--bg-void);
+  }
+
+  body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 2.5rem 1.25rem;
+    font-family: 'IBM Plex Sans', -apple-system, sans-serif;
+    color: var(--text-primary);
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  /* Ambient petals: quiet, slow, low-opacity signature motion */
+  .petal-field {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .petal {
+    position: absolute;
+    top: -8%;
+    width: 10px;
+    height: 10px;
+    background: var(--sakura);
+    opacity: 0.18;
+    border-radius: 60% 5% 60% 5%;
+    animation: drift linear infinite;
+    will-change: transform;
+  }
+
+  .petal:nth-child(1) { left: 6%;  width: 9px;  height: 9px;  animation-duration: 26s; animation-delay: -2s; }
+  .petal:nth-child(2) { left: 18%; width: 13px; height: 13px; animation-duration: 34s; animation-delay: -14s; }
+  .petal:nth-child(3) { left: 32%; width: 7px;  height: 7px;  animation-duration: 22s; animation-delay: -8s; }
+  .petal:nth-child(4) { left: 47%; width: 11px; height: 11px; animation-duration: 30s; animation-delay: -20s; }
+  .petal:nth-child(5) { left: 61%; width: 8px;  height: 8px;  animation-duration: 25s; animation-delay: -5s; }
+  .petal:nth-child(6) { left: 74%; width: 12px; height: 12px; animation-duration: 32s; animation-delay: -17s; }
+  .petal:nth-child(7) { left: 85%; width: 9px;  height: 9px;  animation-duration: 27s; animation-delay: -11s; }
+  .petal:nth-child(8) { left: 93%; width: 10px; height: 10px; animation-duration: 29s; animation-delay: -23s; }
+
+  @keyframes drift {
+    from { transform: translate(0, -10vh) rotate(0deg); }
+    to   { transform: translate(6vw, 110vh) rotate(220deg); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .petal { animation: none; display: none; }
+    * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  }
+
+  /* Brand mark */
+  .brand {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1.75rem;
+    color: var(--text-muted);
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+  }
+  .brand span.dot { color: var(--sakura); font-size: 1rem; }
+
+  /* Card */
+  .card {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 440px;
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 2.25rem;
+    box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.55);
+  }
+
+  .card__eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent-strong);
+    font-weight: 600;
+    margin: 0 0 0.6rem;
+  }
+
+  .card__title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.7rem;
+    font-weight: 600;
+    margin: 0 0 0.55rem;
+    letter-spacing: -0.01em;
+  }
+
+  .card__subtitle {
+    font-size: 0.94rem;
+    line-height: 1.5;
+    color: var(--text-muted);
+    margin: 0 0 1.75rem;
+  }
+
+  label {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    margin-bottom: 0.45rem;
+  }
+
+  .input-row {
+    display: flex;
+    gap: 0.55rem;
+  }
+
+  input[type="tel"] {
+    flex: 1;
+    width: 100%;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 0.85rem 1rem;
+    color: var(--text-primary);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 1rem;
+    letter-spacing: 0.02em;
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  input[type="tel"]::placeholder { color: #55666f; }
+
+  input[type="tel"]:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(0, 168, 132, 0.18);
+  }
+
+  .helper-text {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin: 0.55rem 0 0;
+    line-height: 1.4;
+  }
+
+  button#generate-btn {
+    width: 100%;
+    margin-top: 1.4rem;
+    background: var(--accent);
+    color: #04211a;
+    border: none;
+    border-radius: 11px;
+    padding: 0.9rem 1rem;
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 0.98rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    transition: background 0.15s ease, transform 0.1s ease;
+  }
+
+  button#generate-btn:hover:not(:disabled) { background: var(--accent-strong); }
+  button#generate-btn:active:not(:disabled) { transform: scale(0.985); }
+  button#generate-btn:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 2px; }
+  button#generate-btn:disabled { opacity: 0.72; cursor: not-allowed; }
+
+  .spinner {
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    border: 2px solid rgba(4, 33, 26, 0.35);
+    border-top-color: #04211a;
+    animation: spin 0.7s linear infinite;
+    flex-shrink: 0;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 1.6rem 0;
+    border: none;
+  }
+
+  /* Result area */
+  #result {
+    min-height: 92px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 0.6rem;
+    padding: 0.5rem 0;
+  }
+
+  #result[data-state="idle"] { color: var(--text-muted); }
+  #result[data-state="idle"] .idle-icon { opacity: 0.45; }
+
+  #result[data-state="loading"] .spinner {
+    width: 20px; height: 20px;
+    border: 2.5px solid var(--border);
+    border-top-color: var(--accent);
+  }
+  #result[data-state="loading"] p { color: var(--text-muted); font-size: 0.88rem; margin: 0; }
+
+  .code-reveal { animation: reveal 0.35s ease both; }
+  @keyframes reveal {
+    from { opacity: 0; transform: translateY(6px) scale(0.97); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .code-display {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 2rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--text-primary);
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 0.7rem 1.1rem;
+  }
+
+  .copy-btn {
+    background: transparent;
+    color: var(--accent-strong);
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+    padding: 0.4rem 0.85rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    font-family: 'IBM Plex Sans', sans-serif;
+    cursor: pointer;
+    transition: background 0.15s ease;
+  }
+  .copy-btn:hover { background: rgba(0, 168, 132, 0.1); }
+
+  .steps {
+    text-align: left;
+    width: 100%;
+    margin-top: 0.5rem;
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+  }
+  .steps li {
+    counter-increment: step;
+    display: flex;
+    gap: 0.6rem;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    line-height: 1.4;
+    margin-bottom: 0.45rem;
+  }
+  .steps li::before {
+    content: counter(step);
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    color: var(--text-primary);
+    font-size: 0.68rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  #result[data-state="error"] { color: var(--warn); }
+  #result[data-state="error"] p { margin: 0; font-size: 0.88rem; line-height: 1.5; max-width: 32ch; }
+
+  @media (max-width: 480px) {
+    .card { padding: 1.6rem; }
+    .card__title { font-size: 1.45rem; }
+    .code-display { font-size: 1.6rem; padding: 0.6rem 0.85rem; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="petal-field" aria-hidden="true">
+    <div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div>
+    <div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div>
+  </div>
+
+  <div class="brand"><span class="dot">&#127800;</span> MIKU</div>
+
+  <main class="card">
+    <p class="card__eyebrow">Device linking</p>
+    <h1 class="card__title">Link this device</h1>
+    <p class="card__subtitle">Enter the WhatsApp number Miku should run on. We'll request a pairing code you can type into that phone &mdash; no QR scan needed.</p>
+
+    <form id="pairing-form" novalidate>
+      <label for="phone-input">WhatsApp number</label>
+      <div class="input-row">
+        <input
+          type="tel"
+          id="phone-input"
+          name="phoneNumber"
+          placeholder="e.g. 14155551234"
+          autocomplete="tel"
+          inputmode="tel"
+          required
+        >
+      </div>
+      <p class="helper-text">Include the country code. Spaces, dashes and &ldquo;+&rdquo; are fine &mdash; they're cleaned up automatically.</p>
+
+      <button type="submit" id="generate-btn">
+        <span class="btn-label">Generate code</span>
+      </button>
+    </form>
+
+    <hr class="divider">
+
+    <div id="result" data-state="idle" aria-live="polite">
+      <svg class="idle-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <rect x="3" y="4" width="18" height="14" rx="2"></rect>
+        <path d="M3 8h18M8 4v4"></path>
+      </svg>
+      <p style="margin:0;font-size:0.85rem;">Your pairing code will appear here.</p>
+    </div>
+  </main>
+
+<script>
+(function () {
+  var form = document.getElementById('pairing-form');
+  var input = document.getElementById('phone-input');
+  var button = document.getElementById('generate-btn');
+  var buttonLabel = button.querySelector('.btn-label');
+  var result = document.getElementById('result');
+
+  function renderIdle() {
+    result.dataset.state = 'idle';
+    result.innerHTML =
+      '<svg class="idle-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">' +
+      '<rect x="3" y="4" width="18" height="14" rx="2"></rect><path d="M3 8h18M8 4v4"></path></svg>' +
+      '<p style="margin:0;font-size:0.85rem;">Your pairing code will appear here.</p>';
+  }
+
+  function renderLoading() {
+    result.dataset.state = 'loading';
+    result.innerHTML =
+      '<div class="spinner"></div>' +
+      '<p>Talking to WhatsApp &mdash; this takes a few seconds.</p>';
+  }
+
+  function renderError(message) {
+    result.dataset.state = 'error';
+    result.innerHTML =
+      '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">' +
+      '<circle cx="12" cy="12" r="9"></circle><path d="M12 8v5M12 16h.01"></path></svg>' +
+      '<p></p>';
+    result.querySelector('p').textContent = message;
+  }
+
+  function renderSuccess(code) {
+    result.dataset.state = 'success';
+    result.innerHTML =
+      '<div class="code-reveal" style="display:flex;flex-direction:column;align-items:center;gap:0.6rem;width:100%;">' +
+      '<div class="code-display"></div>' +
+      '<button type="button" class="copy-btn" id="copy-btn">Copy code</button>' +
+      '<ol class="steps">' +
+      '<li>Open WhatsApp on that phone</li>' +
+      '<li>Go to Settings &rarr; Linked devices &rarr; Link a device</li>' +
+      '<li>Tap &ldquo;Link with phone number instead&rdquo; and enter this code</li>' +
+      '</ol></div>';
+
+    result.querySelector('.code-display').textContent = code;
+
+    var copyBtn = document.getElementById('copy-btn');
+    copyBtn.addEventListener('click', function () {
+      var plainCode = code.replace(/-/g, '');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(plainCode).then(function () {
+          copyBtn.textContent = 'Copied';
+        }).catch(function () {
+          copyBtn.textContent = 'Select the code above';
+        });
+      } else {
+        copyBtn.textContent = 'Select the code above';
+      }
+      setTimeout(function () { copyBtn.textContent = 'Copy code'; }, 1800);
+    });
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+
+    var raw = input.value.trim();
+    if (!raw) {
+      renderError('Enter a WhatsApp number first.');
+      return;
+    }
+
+    button.disabled = true;
+    buttonLabel.textContent = 'Requesting\u2026';
+    renderLoading();
+
+    fetch('/api/get-code', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ phoneNumber: raw })
+    })
+      .then(function (res) {
+        return res.json().then(function (data) {
+          return { ok: res.ok, data: data };
+        }).catch(function () {
+          throw new Error('bad-response');
+        });
+      })
+      .then(function (result_) {
+        if (result_.ok && result_.data && result_.data.success) {
+          renderSuccess(result_.data.code);
+        } else {
+          renderError((result_.data && result_.data.error) || 'Something went wrong requesting your code.');
+        }
+      })
+      .catch(function () {
+        renderError('Could not reach the server. Make sure the bot is running.');
+      })
+      .finally(function () {
+        button.disabled = false;
+        buttonLabel.textContent = 'Generate code';
+      });
+  });
+
+  renderIdle();
+})();
+</script>
+
+</body>
+</html>
