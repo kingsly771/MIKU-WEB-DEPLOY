@@ -6,7 +6,7 @@ const {
     DisconnectReason,
     fetchLatestBaileysVersion,
     makeCacheableSignalKeyStore
-} = require('gifted-baileys');
+} = require('@whiskeysockets/baileys');
 const pino = require('pino');
 const chalk = require('chalk');
 const fs = require('fs');
