@@ -1,7 +1,7 @@
 // 📣 Plugin: GSTATUS (Gifted Baileys Style)
 // Envoie un statut directement dans le groupe
 
-const { downloadContentFromMessage } = require('gifted-baileys');
+const { downloadContentFromMessage } = require('@whiskeysockets/baileys');
 
 module.exports = {
     name: 'gstatus',

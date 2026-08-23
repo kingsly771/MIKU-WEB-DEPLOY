@@ -1,7 +1,7 @@
 // 👁️ Plugin: VIEWONCE (Logic from SEN)
 // Récupère les messages à vue unique (V1, V2, Direct)
 
-const { downloadContentFromMessage } = require('gifted-baileys');
+const { downloadContentFromMessage } = require('@whiskeysockets/baileys');
 const { t } = require('../../lib/language');
 const config = require('../../config');
 

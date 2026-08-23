@@ -1,7 +1,7 @@
 // 🖼️ Plugin: MEDIA TOOLS
 // Conversions d'images/stickers
 
-const { downloadContentFromMessage } = require('gifted-baileys');
+const { downloadContentFromMessage } = require('@whiskeysockets/baileys');
 const { t } = require('../../lib/language');
 const fs = require('fs');
 const path = require('path');

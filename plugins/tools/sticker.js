@@ -1,7 +1,7 @@
 // 🛠️ Plugin: STICKER (Version FFMPEG native)
 // Convertit images/vidéos en stickers sans dépendances lourdes
 
-const { downloadContentFromMessage } = require('gifted-baileys');
+const { downloadContentFromMessage } = require('@whiskeysockets/baileys');
 const { t } = require('../../lib/language');
 const { extractMedia } = require('../../lib/utils');
 const fs = require('fs');

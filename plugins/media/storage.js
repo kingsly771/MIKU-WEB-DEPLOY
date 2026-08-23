@@ -3,7 +3,7 @@
 
 const fs = require('fs-extra');
 const path = require('path');
-const { downloadContentFromMessage } = require('gifted-baileys');
+const { downloadContentFromMessage } = require('@whiskeysockets/baileys');
 const { t } = require('../../lib/language');
 const { normalizeJid } = require('../../lib/authHelper');
 
